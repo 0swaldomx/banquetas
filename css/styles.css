@@ -1,0 +1,420 @@
+/* -------------------------------------------------- */
+/*  ESTILOS GENERALES                                  */
+/* -------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  background: #f4f6f8;
+  color: #333;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------- */
+/*  PANEL LATERAL                                      */
+/* -------------------------------------------------- */
+#panel {
+  width: 320px;
+  min-width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #dde1e7;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+}
+
+#panel-header {
+  background: #1a3a5c;
+  color: #fff;
+  padding: 18px 16px 14px;
+}
+
+#panel-header h1 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+#panel-header p {
+  font-size: 11px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* -------------------------------------------------- */
+/*  SECCIÓN DE ANÁLISIS (BOTONES)                      */
+/* -------------------------------------------------- */
+.seccion {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.seccion-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.btn-analisis {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border: 1.5px solid #dde1e7;
+  border-radius: 8px;
+  background: #f8f9fb;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.btn-analisis:hover {
+  background: #eef2f7;
+  border-color: #b0bec5;
+}
+
+.btn-analisis.activo {
+  background: #e8f4fd;
+  border-color: #2196f3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.15);
+  color: #1565c0;
+}
+
+.btn-analisis .icono {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.btn-analisis .btn-texto {
+  line-height: 1.3;
+}
+
+.btn-analisis .btn-subtexto {
+  font-size: 11px;
+  font-weight: 400;
+  color: #78909c;
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------- */
+/*  LEYENDA DE CAPAS BASE                             */
+/* -------------------------------------------------- */
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: background 0.14s, opacity 0.14s;
+  user-select: none;
+}
+
+.leyenda-item:hover {
+  background: #eef2f7;
+  border-color: #cdd5df;
+}
+
+/* Estado "apagado": capa oculta en el mapa */
+.leyenda-item.capa-oculta {
+  opacity: 0.42;
+}
+
+.leyenda-item.capa-oculta span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.leyenda-linea {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.leyenda-punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+/* -------------------------------------------------- */
+/*  LEYENDA DE PRIORIDAD                              */
+/* -------------------------------------------------- */
+#leyenda-prioridad {
+  display: none;
+  padding: 0 14px 12px;
+}
+
+.gradiente-barra {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #4caf50, #ffeb3b, #ff9800, #f44336);
+  margin: 6px 0 4px;
+}
+
+.gradiente-etiquetas {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #777;
+}
+
+/* -------------------------------------------------- */
+/*  ESTADÍSTICAS                                       */
+/* -------------------------------------------------- */
+#estadisticas {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef0f3;
+  display: none;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px dashed #eee;
+  font-size: 12px;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-val {
+  font-weight: 700;
+  color: #1565c0;
+  font-size: 13px;
+}
+
+.stat-alta {
+  color: #c62828 !important;
+}
+
+.stat-media {
+  color: #ef6c00 !important;
+}
+
+.stat-baja {
+  color: #2e7d32 !important;
+}
+
+/* -------------------------------------------------- */
+/*  SECCIÓN METODOLÓGICA                              */
+/* -------------------------------------------------- */
+#metodologia {
+  padding: 14px;
+  background: #f8f9fb;
+  font-size: 12px;
+  line-height: 1.6;
+  border-top: 1px solid #e0e4ea;
+}
+
+#metodologia h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+#metodologia h4 {
+  font-weight: 600;
+  color: #1a3a5c;
+  margin: 10px 0 4px;
+}
+
+#metodologia p {
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.formula {
+  background: #e8f4fd;
+  border-left: 3px solid #2196f3;
+  padding: 6px 10px;
+  border-radius: 0 4px 4px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #0d47a1;
+  margin: 4px 0 8px;
+}
+
+.fuente {
+  font-size: 10px;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* -------------------------------------------------- */
+/*  FILTROS DE URGENCIA                                */
+/* -------------------------------------------------- */
+.filtro-contenedor {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 5px;
+  border: 1px solid #e2e8f0;
+}
+
+.filtro-titulo {
+  font-weight: 600;
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-grupo {
+  margin-bottom: 12px;
+}
+
+.slider-grupo:last-child {
+  margin-bottom: 0;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.slider-label b {
+  color: #3b82f6;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 5px;
+  background: #cbd5e1;
+  border-radius: 5px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* -------------------------------------------------- */
+/*  ÁREA DEL MAPA                                     */
+/* -------------------------------------------------- */
+#mapa-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+#mapa {
+  flex: 1;
+}
+
+/* -------------------------------------------------- */
+/*  INDICADOR DE CARGA                                */
+/* -------------------------------------------------- */
+#cargando {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  gap: 14px;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #dde1e7;
+  border-top-color: #1a3a5c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#cargando-mensaje {
+  font-size: 14px;
+  color: #555;
+  font-weight: 500;
+}
+
+/* -------------------------------------------------- */
+/*  BARRA DE TÍTULO DEL MAPA                          */
+/* -------------------------------------------------- */
+#mapa-barra {
+  background: #1a3a5c;
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#mapa-capa-activa {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.75;
+}

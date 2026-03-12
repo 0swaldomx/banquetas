@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1006 Lateral.kml</name>
+	<Style id="inline">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<StyleMap id="inline0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline1</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="inline1">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>1006 Lateral</name>
+		<styleUrl>#inline0</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.42137254853888,20.04168103760562,0 -98.42122787372519,20.04199681085835,0 -98.42089699364139,20.04240324094311,0 -98.42083674347347,20.04252525471454,0 -98.42094721550764,20.04269306665342,0 -98.42102519132894,20.04297829926596,0 -98.4212093072488,20.04331536742936,0 -98.42128758958251,20.04360471280323,0 -98.42126143266952,20.04370983515179,0 -98.42044345842734,20.04407147100104,0 -98.42040594304218,20.04425405718742,0 -98.42042533301804,20.04441030664962,0 -98.4205097312483,20.04460011731422,0 -98.42050211375329,20.04476092760635,0 -98.42029180604486,20.04491976742461,0 -98.41957715446158,20.04526372130807,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

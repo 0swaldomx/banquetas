@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Infraestructura Urbana – Los Romeros, Santiago Tulantepec</title>
+  <meta name="description"
+    content="Análisis y visualización de necesidades de infraestructura urbana en la colonia Los Romeros, Santiago Tulantepec." />
+
+  <!-- ===== LOCAL: Leaflet.js ===== -->
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+  <script src="lib/leaflet/leaflet.js"></script>
+
+  <!-- ===== LOCAL: Turf.js (análisis geoespacial) ===== -->
+  <script src="lib/turf.min.js"></script>
+
+  <!-- ===== LOCAL: PapaParse (lectura CSV) ===== -->
+  <script src="lib/papaparse.min.js"></script>
+
+  <!-- ===== LOCAL: Estilos personalizados ===== -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Panel de Control Izquierdo -->
+  <div id="panel">
+    <div id="panel-header">
+      <h1>Análisis Los Romeros</h1>
+      <p>Priorización de Infraestructura Urbana</p>
+    </div>
+
+    <!-- Filtros de Urgencia -->
+    <div class="seccion" id="controles-filtro" style="display: none;">
+      <div class="filtro-contenedor">
+        <div class="filtro-titulo">
+          <span>Filtro de Urgencia</span>
+          <span id="filtro-activos" style="color: #3b82f6; font-size: 10px;">100% visible</span>
+        </div>
+
+        <div class="slider-grupo">
+          <div class="slider-label">Ocultar menos urgentes: <span id="label-min">0%</span></div>
+          <input type="range" id="slider-min" min="0" max="95" value="0" step="1" oninput="cambioFiltro()">
+        </div>
+
+        <div class="slider-grupo">
+          <div class="slider-label">Ocultar más urgentes: <span id="label-max">100%</span></div>
+          <input type="range" id="slider-max" min="5" max="100" value="100" step="1" oninput="cambioFiltro()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de Análisis -->
+    <div class="seccion">
+      <div class="seccion-titulo">Análisis de Necesidades</div>
+
+      <button class="btn-analisis" id="btn-alumbrado" onclick="toggleAnalisis('alumbrado')">
+        <span class="icono">💡</span>
+        <div class="btn-texto">
+          Alumbrado faltante
+          <div class="btn-subtexto">Zonas oscuras transitadas</div>
+        </div>
+      </button>
+
+      <button class="btn-analisis" id="btn-pavimentacion" onclick="toggleAnalisis('pavimentacion')">
+        <span class="icono">🛣️</span>
+        <div class="btn-texto">
+          Pavimentación faltante
+          <div class="btn-subtexto">Caminos de terracería críticos</div>
+        </div>
+      </button>
+
+      <button class="btn-analisis" id="btn-banquetas" onclick="toggleAnalisis('banquetas')">
+        <span class="icono">🚶</span>
+        <div class="btn-texto">
+          Banquetas faltantes
+          <div class="btn-subtexto">Calles sin espacio peatonal</div>
+        </div>
+      </button>
+
+      <button class="btn-analisis" id="btn-transito" onclick="toggleAnalisis('transito')">
+        <span class="icono">🔥</span>
+        <div class="btn-texto">
+          Línea de Calor
+          <div class="btn-subtexto">Tránsito de habitantes</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Estadísticas dinámicas -->
+    <div id="estadisticas">
+      <div class="seccion-titulo">Resumen del Análisis</div>
+      <div id="stats-contenido">
+        <!-- Se llena por JS -->
+      </div>
+    </div>
+
+    <!-- Capas Base (Visibilidad) -->
+    <div class="seccion">
+      <div class="seccion-titulo">Capas Base (Ocultar/Mostrar)</div>
+
+      <div class="leyenda-item" id="li-poblacion" onclick="toggleCapa('poblacion')">
+        <div class="leyenda-punto" style="background:#66bb6a"></div>
+        <span>Población (Habitantes)</span>
+      </div>
+      <div class="leyenda-item" id="li-comerciosLR" onclick="toggleCapa('comerciosLR')">
+        <div class="leyenda-punto" style="background:#ef5350"></div>
+        <span>Comercios (Los Romeros)</span>
+      </div>
+      <div class="leyenda-item" id="li-lamparas" onclick="toggleCapa('lamparas')">
+        <div class="leyenda-punto" style="background:#fdd835"></div>
+        <span>Lámparas existentes</span>
+      </div>
+      <div class="leyenda-item" id="li-terraceria" onclick="toggleCapa('terraceria')">
+        <div class="leyenda-linea" style="background:#8B4513"></div>
+        <span>Caminos de terracería</span>
+      </div>
+      <div class="leyenda-item" id="li-pavimentada" onclick="toggleCapa('pavimentada')">
+        <div class="leyenda-linea" style="background:#607d8b"></div>
+        <span>Calles pavimentadas</span>
+      </div>
+      <div class="leyenda-item" id="li-banquetas" onclick="toggleCapa('banquetas')">
+        <div class="leyenda-linea" style="background:#4fc3f7"></div>
+        <span>Banquetas existentes</span>
+      </div>
+      <div class="leyenda-item" id="li-transporte" onclick="toggleCapa('transporte')">
+        <div class="leyenda-linea" style="background:#ab47bc"></div>
+        <span>Rutas de transporte</span>
+      </div>
+    </div>
+
+    <!-- Resumen Metodológico -->
+    <div id="metodologia">
+      <h3>Metodología</h3>
+      <p>Simulación diaria de desplazamientos de habitantes desde su hogar hacia comercios y transporte cercano.</p>
+
+      <h4>Filtro de Urgencia</h4>
+      <p>Permite visualizar el <b>Top %</b> de necesidades más críticas o explorar necesidades secundarias filtrando por
+        percentiles de prioridad.</p>
+
+      <h4>Alumbrado</h4>
+      <p>Prioriza caminos transitados lejos de lámparas actuales (Cobertura 50m). Ajustado por luz ambiental en calles
+        pavimentadas.</p>
+      <div class="formula">Prioridad = Hab × Longitud_oscura</div>
+
+      <h4>Pavimentación</h4>
+      <p>Identifica tramos de terracería con mayor flujo de habitantes ponderado por su longitud.</p>
+      <div class="formula">Prioridad = Hab × Longitud_tramo</div>
+
+      <h4>Banquetas</h4>
+      <p>Detecta calles (pavimentadas o terracería) transitadas que carecen de banqueta a menos de 10m.</p>
+      <div class="formula">Prioridad = Hab × Longitud_tramo</div>
+
+      <div class="fuente">Fuente: Datos vectoriales KML y DENUE 2024.</div>
+    </div>
+  </div>
+
+  <!-- Contenedor del Mapa -->
+  <div id="mapa-container">
+    <div id="mapa-barra">
+      <div id="mapa-titulo">Mapa de Infraestructura – Los Romeros</div>
+      <div id="mapa-capa-activa">Haz clic en un análisis para activarlo</div>
+    </div>
+
+    <div id="mapa"></div>
+
+    <!-- Indicador de Carga -->
+    <div id="cargando">
+      <div class="spinner"></div>
+      <div id="cargando-mensaje">Cargando datos geográficos…</div>
+    </div>
+
+    <!-- Leyenda de colores -->
+    <div id="leyenda-prioridad">
+      <div class="seccion-titulo">Prioridad de Intervención</div>
+      <div class="gradiente-barra"></div>
+      <div class="gradiente-etiquetas">
+        <span>Baja</span>
+        <span>Media</span>
+        <span>Crítica</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts externos -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

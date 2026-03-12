@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1015.kml</name>
+	<StyleMap id="inline">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline1</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline0</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="inline0">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline1">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>1015</name>
+		<styleUrl>#inline</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.41368597521189,20.0319533577942,0 -98.41392871162171,20.03211850992723,0 -98.41412959727546,20.03226006828758,0 -98.41426351689719,20.0324724011598,0 -98.41437232059216,20.03281055793178,0 -98.41448949317652,20.03322735440213,0 -98.4144978506839,20.03361269150796,0 -98.41455643513005,20.0339115254659,0 -98.41464850580387,20.03410812824406,0 -98.41453130658552,20.03446986961335,0 -98.4145061848003,20.03482374975589,0 -98.41454803538731,20.03492598339151,0 -98.41439735517517,20.03524840412194,0 -98.41407925619012,20.03576742118197,0 -98.41391183221387,20.03615275011655,0 -98.41358535057243,20.03674254235187,0 -98.41329236107943,20.03710427686897,0 -98.41309982755692,20.03728514199748,0 -98.41279010209983,20.03751318627721,0 -98.41245525904998,20.03786705289026,0 -98.41229620842952,20.03803219035978,0 -98.41225433826106,20.03841752551731,0 -98.4121203865074,20.03885790617391,0 -98.41212874132607,20.03919605795171,0 -98.41210361434074,20.03951061608823,0 -98.41206174871253,20.03976226159648,0 -98.41184409921387,20.03995098787808,0 -98.41158459875444,20.04006893631023,0 -98.41135020915696,20.04021047745722,0 -98.41127486334499,20.04037561770218,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

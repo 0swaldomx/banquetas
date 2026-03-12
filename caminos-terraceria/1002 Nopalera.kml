@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1002 Nopalera.kml</name>
+	<Style id="inline11">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline310">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<StyleMap id="inline76">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline11</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline310</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark>
+		<name>1002 Nopalera</name>
+		<styleUrl>#inline76</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.42309705591217,20.0320287147093,0 -98.42311928620487,20.03215779558213,0 -98.42310623299315,20.03225568560582,0 -98.42291488087098,20.03242249143877,0 -98.42274163289889,20.03259265002177,0 -98.42240416694428,20.03292598954699,0 -98.42215989403547,20.03318278585278,0 -98.42205431248392,20.03321995622654,0 -98.42188154505691,20.03305180269759,0 -98.42165385928529,20.03285442183485,0 -98.42156529712774,20.03286484565996,0 -98.42104582741136,20.03307431398942,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

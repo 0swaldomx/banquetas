@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1005 Camino a Tulancingo 2.kml</name>
+	<StyleMap id="inline">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline1</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="inline0">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline1">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>1005 Camino a Tulancingo 2</name>
+		<styleUrl>#inline</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.42416305784316,20.04103487905743,0 -98.42377174570197,20.0411882378519,0 -98.42345682313011,20.04127056282309,0 -98.42310905000909,20.04133851726507,0 -98.42292723689492,20.04139328593687,0 -98.42270385954875,20.04149847890028,0 -98.42233934202592,20.04161766023588,0 -98.42185381982698,20.0416468931884,0 -98.42136044514382,20.04167118158972,0 -98.42112022865031,20.04166523278703,0 -98.42096275481425,20.04150919532552,0 -98.42077025118328,20.04122470705522,0 -98.42059685182156,20.04100051635702,0 -98.42037490771476,20.0409001293557,0 -98.42005470910185,20.04090118743019,0 -98.4194257936262,20.04089811036504,0 -98.41910339116231,20.04086946795521,0 -98.41879312987558,20.04082894294726,0 -98.41816270117398,20.04088253645194,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

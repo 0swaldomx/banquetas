@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1010.kml</name>
+	<StyleMap id="inline">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline1</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="inline0">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline1">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>1010</name>
+		<styleUrl>#inline</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.42566472280842,20.04680053047111,0 -98.42534659869287,20.04674549190044,0 -98.42496987850694,20.04673763938771,0 -98.42409924441405,20.04659611061966,0 -98.42224918994209,20.04621867837898,0 -98.4210353734824,20.0460456867062,0 -98.41993875374894,20.04571540516664,0 -98.41818080930342,20.04528287947323,0 -98.4176869168618,20.04508627601777,0 -98.4173604469116,20.04495258509386,0 -98.41670750747754,20.04476384105135,0 -98.4162805866798,20.04459869027504,0 -98.41571135672051,20.04446499078545,0 -98.41484913629805,20.04428409610621,0 -98.41327537728448,20.04409530973348,0 -98.41249687704396,20.04397732085094,0 -98.41150909470794,20.0439143654959,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

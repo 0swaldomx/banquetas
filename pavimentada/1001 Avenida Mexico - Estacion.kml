@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>1001 Avenida Mexico - Estacion.kml</name>
+	<StyleMap id="inline">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline1</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline0</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="inline0">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline1">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>1001 Avenida Mexico - Estacion</name>
+		<styleUrl>#inline</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-98.4134604087304,20.02448037230029,0 -98.41301786654836,20.0247931624352,0 -98.4124616233731,20.02494660037019,0 -98.41205383459885,20.02521947248388,0 -98.41173517358123,20.02546490845207,0 -98.4114214622537,20.02584473625955,0 -98.41116027277438,20.02627826014273,0 -98.41093693425501,20.02684748165261,0 -98.41075653807353,20.02743905315313,0 -98.41067314026087,20.02782801565043,0 -98.41080553668168,20.02806036895954,0 -98.41106274530192,20.02820476488743,0 -98.411637094526,20.02838238066814,0 -98.41179605733515,20.02851255838706,0 -98.41205451701623,20.02887378685641,0 -98.41230987820492,20.02905940229436,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1094"></atom:link>
+	</Placemark>
+</Document>
+</kml>

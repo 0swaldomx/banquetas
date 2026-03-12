@@ -1,0 +1,108 @@
+Eres un experto en desarrollo web y análisis geoespacial. Tu tarea es generar un archivo index.html completo y funcional (sin dependencias externas de servidor) que analice y visualice necesidades de infraestructura urbana en la colonia Los Romeros, Santiago Tulantepec.
+
+/caminos-terraceria/   → Archivos .kml con caminos de terracería
+/comercios/            → directorio.csv (columnas: nombre, latitud, longitud, colonia, ...)
+/pavimentada/          → Archivos .kml con calles pavimentadas existentes
+/pavimento/            → Archivos .kml con banquetas existentes
+/población/            → Archivo con puntos habitados: latitud, longitud, num_habitantes
+/transporte/           → Archivos .kml con rutas de transporte público
+/alumbrado/            → Archivos .kml o .csv con posición de lámparas existentes
+
+LÓGICA DE SIMULACIÓN
+
+Simula el desplazamiento diario de todos los habitantes siguiendo estas reglas:
+
+Origen: Cada punto de población (carpeta /población/)
+
+Destino: El comercio más cercano de la colonia Los Romeros, Santiago Tulantepec (filtrado del archivo directorio.csv)
+
+Ruta: Siempre siguiendo los caminos disponibles (terracería + calles pavimentadas), nunca en línea recta
+
+Transporte: Cada habitante se dirige al punto más cercano de una ruta de transporte desde su origen, caminando por los caminos disponibles
+
+Peso por habitantes: Los segmentos de ruta se ponderan por la cantidad de personas que los transitan
+
+ANÁLISIS REQUERIDO
+
+Análisis de Alumbrado
+
+Cada lámpara cubre un radio de 50 metros
+
+Identificar segmentos de ruta no cubiertos por ninguna lámpara
+
+Prioridad = (num_habitantes que transitan el segmento) × (longitud sin cobertura en metros)
+
+Análisis de Pavimentación
+
+Identificar caminos de terracería que son altamente transitados pero no están pavimentados
+
+Prioridad = (num_habitantes que usan el camino) × (longitud del tramo sin pavimentar)
+
+Análisis de Banquetas
+
+Identificar calles pavimentadas sin banqueta por donde transitan habitantes
+
+Prioridad = (num_habitantes que usan esa calle) × (longitud sin banqueta)
+
+INTERFAZ DE USUARIO
+
+Mapa interactivo (Leaflet.js desde CDN)
+
+Mostrar mapa base de OpenStreetMap centrado en Santiago Tulantepec
+
+Renderizar todas las capas KML y datos CSV al cargar
+
+3 botones de análisis (visibles siempre en la interfaz):
+
+BotónCapa que activa alumbrado faltante segmentos sin cobertura de lámparas
+
+Pavimentación faltante Tramos de terracería sin pavimentar🚶 Banquetas faltantesCalles sin banqueta
+
+Escala de colores por prioridad (aplicar a cada capa):
+
+Rojo → Prioridad alta (urgente)
+
+Naranja → Prioridad media-alta
+
+Amarillo → Prioridad media
+
+Verde → Prioridad baja o ya cubierta
+
+Sección de resumen metodológico (visible en la página):
+
+Incluir un bloque explicativo con:
+
+Descripción breve de la simulación
+
+Fórmulas usadas para calcular prioridades
+
+Fuente de los datos
+
+Nota aclarando que los datos se actualizan automáticamente al recargar
+
+
+ACTUALIZACIÓN AUTOMÁTICA DE DATOS
+
+Al abrir index.html, el sistema debe releer todos los archivos de las carpetas automáticamente
+
+Si los archivos cambian (nuevos datos, correcciones), los mapas y análisis deben reflejar los cambios sin modificar el código HTML
+
+Usar fetch() para cargar los archivos localmente de forma dinámica
+
+
+REQUISITOS TÉCNICOS
+
+Puedes generar varios archivos *.html que sean necesarios y no es necesario que sea adaptado para celulares, omite esa opcion.
+
+Librerías permitidas vía CDN: Leaflet.js, leaflet-omnivore (para KML), PapaParse (para CSV), Turf.js (para análisis geoespacial)
+Sin backend, sin Node.js, sin servidor: debe funcionar abriendo el archivo directamente en el navegador
+Código comentado en español
+Diseño limpio y en color claro.
+
+dame un botón que al proceso de calculo, vaya retirando los lugares que más necesidad o prioridad tengan.
+
+Un botón o campo que según la consulta, omita el lugar de mayor urgencia y vaya quitando los los lugares con más urgencia para ver los de menos urgencia, en sentido contrario, que otro botón quite los lugares sin urgencia y vaya concentrando los lugares con mayor urgencia.
+
+Las banquetas faltantes no necesariamente deben estar en camino asfaltado, tambien considera el camino de terraceria
+
+Al hacer click en "Capas base" en cada uno de sus textos, que esta información desaparezca del mapa ára poder ver con claridad la información señalada en el análisis de infraestructura
